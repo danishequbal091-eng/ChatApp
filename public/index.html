@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real-Time Chat Application</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Login Screen -->
+    <div id="loginScreen" class="screen">
+      <div class="login-container">
+        <div class="login-card">
+          <h1 class="app-title">💬 ChatHub</h1>
+          <p class="app-subtitle">Real-Time Chat Application</p>
+          
+          <form id="loginForm" class="login-form">
+            <div class="form-group">
+              <label for="usernameInput">Enter Your Username</label>
+              <input 
+                type="text" 
+                id="usernameInput" 
+                placeholder="Your username..." 
+                maxlength="20"
+                required
+              >
+            </div>
+            <button type="submit" class="btn btn-primary btn-large">
+              Join Chat
+            </button>
+          </form>
+
+          <div class="login-footer">
+            <p class="info-text">
+              🚀 Join thousands of users chatting in real-time
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chat Screen -->
+    <div id="chatScreen" class="screen hidden">
+      <div class="chat-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+          <div class="sidebar-header">
+            <h2>ChatHub</h2>
+            <button id="logoutBtn" class="btn-icon" title="Logout">
+              🚪
+            </button>
+          </div>
+
+          <!-- User Info -->
+          <div class="user-info">
+            <div class="user-avatar" id="userAvatar"></div>
+            <div class="user-details">
+              <p class="user-name" id="displayUsername"></p>
+              <p class="user-status">🟢 Online</p>
+            </div>
+          </div>
+
+          <hr class="divider">
+
+          <!-- Rooms Section -->
+          <div class="rooms-section">
+            <div class="rooms-header">
+              <h3>Rooms</h3>
+              <button id="createRoomBtn" class="btn-icon" title="Create Room">
+                ➕
+              </button>
+            </div>
+            <div id="roomsList" class="rooms-list">
+              <div class="room-item active" data-room="general">
+                <span class="room-icon">#</span>
+                <span class="room-name">general</span>
+              </div>
+            </div>
+          </div>
+
+          <hr class="divider">
+
+          <!-- Online Users Section -->
+          <div class="users-section">
+            <h3>Online Users (<span id="userCount">1</span>)</h3>
+            <div id="usersList" class="users-list">
+              <div class="user-item">Loading...</div>
+            </div>
+          </div>
+
+          <!-- Stats -->
+          <div class="stats-section">
+            <div class="stat">
+              <span class="stat-label">Messages</span>
+              <span class="stat-value" id="messageCount">0</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="main-chat">
+          <!-- Chat Header -->
+          <header class="chat-header">
+            <div class="header-content">
+              <h2 id="roomTitle">general</h2>
+              <p class="header-subtitle" id="roomSubtitle">Welcome to ChatHub</p>
+            </div>
+          </header>
+
+          <!-- Messages Area -->
+          <div id="messagesContainer" class="messages-container">
+            <div class="welcome-message">
+              <p class="welcome-text">👋 Welcome to ChatHub!</p>
+              <p class="welcome-subtext">Start chatting with users in real-time</p>
+            </div>
+          </div>
+
+          <!-- Typing Indicator -->
+          <div id="typingIndicator" class="typing-indicator hidden">
+            <span class="typing-text" id="typingText"></span>
+            <span class="typing-dots">
+              <span></span><span></span><span></span>
+            </span>
+          </div>
+
+          <!-- Message Input Area -->
+          <footer class="chat-footer">
+            <form id="messageForm" class="message-input-form">
+              <input 
+                type="text" 
+                id="messageInput" 
+                class="message-input" 
+                placeholder="Type a message..." 
+                autocomplete="off"
+              >
+              <button type="submit" class="btn-send" title="Send Message">
+                ➤
+              </button>
+            </form>
+          </footer>
+        </main>
+      </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Create Room Modal -->
+    <div id="createRoomModal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Create New Room</h3>
+          <button class="modal-close" data-modal="createRoomModal">&times;</button>
+        </div>
+        <form id="createRoomForm" class="modal-form">
+          <div class="form-group">
+            <label for="roomNameInput">Room Name</label>
+            <input 
+              type="text" 
+              id="roomNameInput" 
+              placeholder="e.g., #development" 
+              maxlength="30"
+              required
+            >
+          </div>
+          <div class="modal-buttons">
+            <button type="button" class="btn btn-secondary" data-modal="createRoomModal">
+              Cancel
+            </button>
+            <button type="submit" class="btn btn-primary">
+              Create Room
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
